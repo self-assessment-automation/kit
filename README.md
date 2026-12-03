@@ -21,14 +21,14 @@ Rust sample project that uses it, and was moved here with its history.
 
    ```bash
    git clone https://github.com/self-assessment-automation/kit
-   python selfcert-kit/init.py --target . --project my-project --maintainer my-github-login
+   python kit/init.py --target . --project my-project --maintainer my-github-login
    ```
 
 2. Evaluate. Every item starts as `Needs Review`.
 
    ```bash
-   python selfcert-kit/evaluate/selfcert.py evaluate
-   python selfcert-kit/evaluate/selfcert.py decide
+   python kit/evaluate/selfcert.py evaluate
+   python kit/evaluate/selfcert.py decide
    ```
 
    The evaluator writes `output/readiness.json` and the Gemara
@@ -56,8 +56,8 @@ Rust sample project that uses it, and was moved here with its history.
 To see what an item needs and record a review with computed digests:
 
 ```bash
-python selfcert-kit/review.py show OC-5230-01
-python selfcert-kit/review.py record OC-5230-01 --answer yes \
+python kit/review.py show OC-5230-01
+python kit/review.py record OC-5230-01 --answer yes \
     --reviewer my-github-login --rationale "Adopted POLICY.md version 1.0"
 ```
 
@@ -78,7 +78,7 @@ jobs:
     with:
       kit-ref: <commit-sha>
       # Optional: also evaluate with the pvtr-selfassess Privateer plugin and compare
-      pvtr-ref: <selfcert-pvtr-commit-sha>
+      pvtr-ref: <pvtr-selfassess-commit-sha>
 ```
 
 The workflow validates the catalog and the Evaluation Log against the
@@ -106,8 +106,8 @@ evaluated this way in this repository's CI.
   (CDXA) and validate them against the pinned official schema:
 
   ```bash
-  python selfcert-kit/export/cdxa.py fetch-schemas .cache/cdxa-1.7
-  python selfcert-kit/export/cdxa.py export --schemas .cache/cdxa-1.7 --commit "$(git rev-parse HEAD)"
+  python kit/export/cdxa.py fetch-schemas .cache/cdxa-1.7
+  python kit/export/cdxa.py export --schemas .cache/cdxa-1.7 --commit "$(git rev-parse HEAD)"
   ```
 
   Maintainer reviews and CI checks appear as separate assessors and
@@ -169,10 +169,10 @@ SHA-256 as evidence. Pending answers are not reviews and are left out.
 The logs are derived from the review records, which stay the source.
 
 ```bash
-python selfcert-kit/export/gemara.py policy
-python selfcert-kit/export/gemara.py enforcement   # after evaluate and decide
-python selfcert-kit/export/gemara.py reviews
-python selfcert-kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
+python kit/export/gemara.py policy
+python kit/export/gemara.py enforcement   # after evaluate and decide
+python kit/export/gemara.py reviews
+python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
 ```
 
 The Policy states the review age limit as a parameter of each assessment
