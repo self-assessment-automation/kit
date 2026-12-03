@@ -271,7 +271,7 @@ def readiness(results, technical, as_of, gating=None):
 
 
 def assessment_steps(x, checks=None):
-    """Names of the rules that applied to an item, in the order the selfcert-pvtr plugin runs them.
+    """Names of the rules that applied to an item, in the order the pvtr-selfassess plugin runs them.
 
     The rules stop at a failed answer or a failed technical check.
     """

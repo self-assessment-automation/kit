@@ -20,7 +20,7 @@ Rust sample project that uses it, and was moved here with its history.
 1. Copy the templates into your project. Existing files are kept.
 
    ```bash
-   git clone https://github.com/TakashiNinjouji/selfcert-kit
+   git clone https://github.com/self-assessment-automation/kit
    python selfcert-kit/init.py --target . --project my-project --maintainer my-github-login
    ```
 
@@ -74,10 +74,10 @@ permissions:
   contents: read
 jobs:
   selfcert:
-    uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@<commit-sha>
+    uses: self-assessment-automation/kit/.github/workflows/selfcert.yml@<commit-sha>
     with:
       kit-ref: <commit-sha>
-      # Optional: also evaluate with the selfcert-pvtr Privateer plugin and compare
+      # Optional: also evaluate with the pvtr-selfassess Privateer plugin and compare
       pvtr-ref: <selfcert-pvtr-commit-sha>
 ```
 
@@ -87,7 +87,7 @@ exports and validates `selfcert.cdxa.json`, and
 uploads `selfcert-evaluation` with the log, `readiness.json`,
 `decision.json`, the exports and the CDXA file. With `pvtr-ref`, it
 also evaluates the project with the
-[selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr) Privateer
+[pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess) Privateer
 plugin at that commit and fails unless all 69 results match. Use `working-directory` and `config`
 when the project is not at the repository root. The
 [minimal example](examples/minimal/) is the output of `init` and is
@@ -121,7 +121,7 @@ evaluated this way in this repository's CI.
   ```yaml
   jobs:
     selfcert:
-      uses: TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml@<commit-sha>
+      uses: self-assessment-automation/kit/.github/workflows/selfcert.yml@<commit-sha>
       permissions:
         contents: read
         id-token: write
@@ -133,9 +133,9 @@ evaluated this way in this repository's CI.
 
   The workflow verifies the signatures after signing. Verify them later
   with `gh attestation verify <file> --repo <owner>/<repo> --signer-workflow
-  TakashiNinjouji/selfcert-kit/.github/workflows/selfcert.yml
+  self-assessment-automation/kit/.github/workflows/selfcert.yml
   --predicate-type
-  https://github.com/TakashiNinjouji/selfcert-kit/predicates/self-assessment/v1`.
+  https://github.com/self-assessment-automation/kit/predicates/self-assessment/v1`.
   A signature shows which repository, workflow and commit produced the
   files, not that the reviews are adequate. Artifact attestations need a
   public repository or a GitHub plan that supports them for private ones.
@@ -183,7 +183,7 @@ Evaluation Log of the Control Catalog `output/gemara-technical-checks.json`
 with one control per configured check, and the outcomes of a project's own
 hooks as `output/gemara-project-checks.json`, an Evaluation Log of the
 checklist catalog with the project conditions as evidence.
-The selfcert-pvtr plugin evaluates from the Policy, the review logs and
+The pvtr-selfassess plugin evaluates from the Policy, the review logs and
 these supplements; `parity.py` compares its log with the kit's.
 
 The Python evaluation does not read the Policy or the Enforcement Log, and
@@ -294,7 +294,7 @@ Feedback on the evidence model, the evaluation rules and their limits is
 welcome. For public issues, include the commit or CI run and the steps to
 reproduce. Follow the DCO and REUSE requirements when contributing, and
 use the private reporting process for vulnerabilities.
-[Issues](https://github.com/TakashiNinjouji/selfcert-kit/issues) ·
+[Issues](https://github.com/self-assessment-automation/kit/issues) ·
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Development
@@ -305,7 +305,7 @@ python evaluate/catalog.py --check
 ```
 
 CI also runs REUSE lint, evaluates the minimal example with the reusable
-workflow and compares the results with the selfcert-pvtr plugin.
+workflow and compares the results with the pvtr-selfassess plugin.
 [selfcert-example](https://github.com/TakashiNinjouji/selfcert-example)
 runs further end-to-end tests with a real project.
 
