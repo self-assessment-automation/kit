@@ -107,6 +107,20 @@ class Parity(Project):
         _, differences = parity.compare(log, other)
         self.assertEqual(len(differences), 1)
 
+    def test_evidence_is_compared_without_the_collection_time(self):
+        review_policy(self.root)
+        selfcert.run(self.config, TODAY, root=self.root)
+        log = json.loads((self.root / 'output' / 'gemara-checklist-evaluation.json').read_text())
+        other = json.loads(json.dumps(log))
+        for e in other['evaluations']:
+            for ev in e['assessment-logs'][0].get('evidence', []):
+                ev['collected-at'] = '2000-01-01T00:00:00Z'
+        self.assertEqual(parity.evidence_differences(log, other), [])
+        reviewed = next(e for e in other['evaluations'] if e['assessment-logs'][0].get('evidence'))
+        reviewed['assessment-logs'][0].pop('evidence')
+        [difference] = parity.evidence_differences(log, other)
+        self.assertEqual(difference['id'], reviewed['control']['entry-id'])
+
 
 class TraceableLog(Project):
     def test_entries_name_the_plan_the_rules_and_the_review(self):

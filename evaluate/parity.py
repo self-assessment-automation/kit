@@ -5,8 +5,10 @@
 
 The first log is the reference, written by this kit's Python evaluator.
 The second is written by another evaluator, such as the pvtr-selfassess
-Privateer plugin. Exit 0 when both report the same result for all 69 items
-and ran the same rules for each.
+Privateer plugin. Exit 0 when both report the same result for all 69 items,
+ran the same rules for each and name the same evidence. Evidence is
+compared by identifier, type, description and source; the collection time
+differs between runs.
 """
 import argparse
 import json
@@ -26,6 +28,20 @@ def log_steps(log):
 def step_differences(reference, other):
     """Items whose assessments ran different rules in the two logs."""
     a, b = log_steps(reference), log_steps(other)
+    return [{'id': i, 'reference': a.get(i), 'other': b.get(i)} for i in sorted(a) if a.get(i) != b.get(i)]
+
+
+def log_evidence(log):
+    """{item id: evidence of its assessment, without the collection time}."""
+    keep = ('id', 'type', 'description', 'source')
+    return {e['control']['entry-id']: [{k: v for k, v in x.items() if k in keep}
+                                       for x in e['assessment-logs'][0].get('evidence', [])]
+            for e in log.get('evaluations', []) if e.get('assessment-logs')}
+
+
+def evidence_differences(reference, other):
+    """Items whose assessments name different evidence in the two logs."""
+    a, b = log_evidence(reference), log_evidence(other)
     return [{'id': i, 'reference': a.get(i), 'other': b.get(i)} for i in sorted(a) if a.get(i) != b.get(i)]
 
 
@@ -50,18 +66,21 @@ def main(argv=None):
     read = lambda p: json.loads(Path(p).read_text())
     counts, differences = compare(read(args.reference), read(args.other))
     steps = step_differences(read(args.reference), read(args.other))
+    evidence = evidence_differences(read(args.reference), read(args.other))
     report = {'reference': args.reference, 'other': args.other, 'items': len(selfcert.EXPECTED),
               'matching': sum(counts.values()), 'matchingResults': counts, 'differences': differences,
-              'stepDifferences': steps}
+              'stepDifferences': steps, 'evidenceDifferences': evidence}
     if args.report:
         Path(args.report).write_text(json.dumps(report, indent=2) + '\n')
     for d in differences:
         print(f"{d['id']}: reference {d['reference']}, other {d['other']}")
     for d in steps[:5]:
         print(f"{d['id']} steps: reference {d['reference']}, other {d['other']}")
+    for d in evidence[:5]:
+        print(f"{d['id']} evidence: reference {d['reference']}, other {d['other']}")
     print(f"{report['matching']} of {report['items']} items match", json.dumps(counts, sort_keys=True),
-          f"; rules differ for {len(steps)} items")
-    return 0 if not differences and not steps else 1
+          f"; rules differ for {len(steps)} items; evidence differs for {len(evidence)} items")
+    return 0 if not differences and not steps and not evidence else 1
 
 
 if __name__ == '__main__':
