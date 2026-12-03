@@ -4,7 +4,7 @@
   python kit/evaluate/parity.py output/gemara-checklist-evaluation.json output/pvtr-checklist-evaluation.json
 
 The first log is the reference, written by this kit's Python evaluator.
-The second is written by another evaluator, such as the selfcert-pvtr
+The second is written by another evaluator, such as the pvtr-selfassess
 Privateer plugin. Exit 0 when both report the same result for all 69 items
 and ran the same rules for each.
 """

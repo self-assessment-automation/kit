@@ -19,7 +19,7 @@ which have not been posted yet.
 | An Enforcement Log action that cites every `Passed` entry when the gate stays closed for another reason | A justification that is not an evaluation result | 4 | A justification can name a policy constraint |
 | Entry IDs written as `reference-id` in `entries` of a multi-entry mapping | A separate entry identifier at that level | 1 | Convention only; follows the schema's own test data |
 
-The [selfcert-pvtr](https://github.com/TakashiNinjouji/selfcert-pvtr)
+The [pvtr-selfassess](https://github.com/self-assessment-automation/pvtr-selfassess)
 plugin also corrects its Privateer SDK output: one log per suite in a
 list, the `v1.5.0` stamp, an assessment message taken from the last step,
 and empty `steps` for requirements without steps. These are SDK matters,

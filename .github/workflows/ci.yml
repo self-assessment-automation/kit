@@ -37,5 +37,5 @@ jobs:
       working-directory: examples/minimal
       kit-repository: ${{ github.repository }}
       kit-ref: ${{ github.sha }}
-      # Also evaluate with the selfcert-pvtr Privateer plugin and compare the results.
+      # Also evaluate with the pvtr-selfassess Privateer plugin and compare the results.
       pvtr-ref: 1bc59f1cb268eed86644183bbb21426f29a7e10d

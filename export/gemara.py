@@ -10,7 +10,7 @@ They are generated from the kit configuration, the evidence mapping, the
 Evaluation Log and output/decision.json. The review logs are Evaluation
 Logs (L5) of the maintainer reviews, one per reviewer, derived from the
 review records without changing them. The Python evaluation does not read
-these documents; the selfcert-pvtr plugin evaluates from the Policy and the
+these documents; the pvtr-selfassess plugin evaluates from the Policy and the
 review logs. The Guidance Catalog (L1) is the source of the checklist, and
 kit/evaluate/catalog.py generates the Control Catalog from it.
 """

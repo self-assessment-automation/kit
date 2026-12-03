@@ -16,13 +16,13 @@ on:
       kit-repository:
         description: Repository that provides the kit
         type: string
-        default: TakashiNinjouji/selfcert-kit
+        default: self-assessment-automation/kit
       kit-ref:
         description: Commit, tag or branch of the kit; pin a commit SHA
         type: string
         default: main
       pvtr-ref:
-        description: Also evaluate with the selfcert-pvtr Privateer plugin at this commit and compare the results; empty to skip
+        description: Also evaluate with the pvtr-selfassess Privateer plugin at this commit and compare the results; empty to skip
         type: string
         default: ''
       attest:
@@ -101,8 +101,8 @@ jobs:
           PVTR_REF: ${{ inputs.pvtr-ref }}
           OUT: ${{ steps.evaluate.outputs.output }}
         run: |
-          GOBIN="$RUNNER_TEMP/bin" go install "github.com/TakashiNinjouji/selfcert-pvtr/cmd/selfcert-pvtr@$PVTR_REF"
-          "$RUNNER_TEMP/bin/selfcert-pvtr" evaluate --root . --config "$CONFIG" --out "$OUT/pvtr-checklist-evaluation.json"
+          GOBIN="$RUNNER_TEMP/bin" go install "github.com/self-assessment-automation/pvtr-selfassess/cmd/pvtr-selfassess@$PVTR_REF"
+          "$RUNNER_TEMP/bin/pvtr-selfassess" evaluate --root . --config "$CONFIG" --out "$OUT/pvtr-checklist-evaluation.json"
           (cd "$RUNNER_TEMP/gemara" && "$RUNNER_TEMP/bin/cue" vet -c -d '#EvaluationLog' . "$OLDPWD/$OUT/pvtr-checklist-evaluation.json")
           python "$KIT/evaluate/parity.py" "$OUT/gemara-checklist-evaluation.json" "$OUT/pvtr-checklist-evaluation.json" \
             --report "$OUT/pvtr-parity.json" | tee "$RUNNER_TEMP/parity.txt"
@@ -139,7 +139,7 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
-      PREDICATE_TYPE: https://github.com/TakashiNinjouji/selfcert-kit/predicates/self-assessment/v1
+      PREDICATE_TYPE: https://github.com/self-assessment-automation/kit/predicates/self-assessment/v1
       SIGNER: ${{ inputs.kit-repository }}/.github/workflows/selfcert.yml
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4

@@ -2,7 +2,7 @@
 """Technical results and project-specific checks as Gemara v1.6.0 documents.
 
 The kit's evaluation reads these results directly. Other evaluators, such
-as the selfcert-pvtr Privateer plugin, read them from these documents:
+as the pvtr-selfassess Privateer plugin, read them from these documents:
 
 - gemara-technical-checks.json, a Control Catalog with one control per
   configured technical check;
